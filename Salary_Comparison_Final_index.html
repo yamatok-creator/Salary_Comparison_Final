@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Comparison - Philippines vs Google/Meta 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .market-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .market-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e3c72;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .philippines-title {
+            color: #0038a8;
+            border-color: #0038a8;
+        }
+        
+        .google-meta-title {
+            color: #4285f4;
+            border-color: #4285f4;
+        }
+        
+        .flag-icon {
+            width: 30px;
+            height: 20px;
+            display: inline-block;
+        }
+        
+        .level-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .level-table thead {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        
+        .philippines-table thead {
+            background: linear-gradient(135deg, #0038a8 0%, #ce1126 100%);
+        }
+        
+        .google-meta-table thead {
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 50%, #fbbc04 75%, #34a853 100%);
+        }
+        
+        .level-table th {
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .level-table th:last-child {
+            border-right: none;
+        }
+        
+        .level-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .level-table td:last-child {
+            border-right: none;
+        }
+        
+        .level-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .level-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .level-table tbody tr:hover {
+            background-color: #e8f4ff;
+            transition: background-color 0.3s ease;
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.85em;
+            color: white;
+            min-width: 100px;
+        }
+        
+        .level-1 { background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%); }
+        .level-2 { background: linear-gradient(135deg, #3494e6 0%, #ec6ead 100%); }
+        .level-3 { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); }
+        .level-4 { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); }
+        .level-5 { background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%); }
+        
+        .position-name {
+            font-weight: 500;
+            color: #333;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        .salary-range {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-weight: 600;
+            color: #2e7d32;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+        
+        .no-data {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .currency-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #856404;
+        }
+        
+        .summary-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .summary-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 30px;
+            color: #666;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .market-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💼 Salary Comparison Analysis 2025</h1>
+            <p class="subtitle">Philippines Market vs Google/Meta Standards</p>
+        </header>
+        
+        <div class="comparison-grid">
+            <!-- Philippines Market Section -->
+            <div class="market-section">
+                <h2 class="market-title philippines-title">
+                    🇵🇭 Philippines Market
+                </h2>
+                
+                <div class="currency-note">
+                    💱 All amounts in Philippine Peso (₱)
+                </div>
+                
+                <table class="level-table philippines-table">
+                    <thead>
+                        <tr>
+                            <th width="15%">Level</th>
+                            <th width="21%">Engineer</th>
+                            <th width="21%">QA</th>
+                            <th width="21%">CS/Support</th>
+                            <th width="22%">Back Office</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="level-badge level-1">Level 1<br>Entry</span></td>
+                            <td class="salary-range">₱14K - 40K</td>
+                            <td class="salary-range">₱18K - 30K</td>
+                            <td class="salary-range">₱15K - 22K</td>
+                            <td class="salary-range">₱16K - 25K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-2">Level 2<br>Junior</span></td>
+                            <td class="salary-range">₱35K - 70K</td>
+                            <td class="salary-range">₱35K - 60K</td>
+                            <td class="salary-range">₱25K - 40K</td>
+                            <td class="salary-range">₱25K - 40K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-3">Level 3<br>Mid</span></td>
+                            <td class="salary-range">₱60K - 110K</td>
+                            <td class="salary-range">₱60K - 80K</td>
+                            <td class="salary-range">₱50K - 75K</td>
+                            <td class="salary-range">₱40K - 75K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-4">Level 4<br>Senior</span></td>
+                            <td class="salary-range">₱100K - 200K</td>
+                            <td class="salary-range">₱80K - 100K</td>
+                            <td class="salary-range">₱80K - 100K</td>
+                            <td class="salary-range">₱75K - 120K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-5">Level 5<br>Expert</span></td>
+                            <td class="salary-range">₱200K - 300K</td>
+                            <td class="salary-range">₱100K - 120K</td>
+                            <td class="salary-range">₱100K - 100K</td>
+                            <td class="salary-range">₱120K - 120K</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="summary-box">
+                    <div class="summary-title">📊 Position Mapping</div>
+                    <small>
+                        <strong>Level 1:</strong> Trainee, Junior<br>
+                        <strong>Level 2:</strong> Assistant, Sr Assistant<br>
+                        <strong>Level 3:</strong> Associate, Sr Associate<br>
+                        <strong>Level 4:</strong> Supervisor, Manager<br>
+                        <strong>Level 5:</strong> Senior Manager
+                    </small>
+                </div>
+            </div>
+            
+            <!-- Google/Meta Section -->
+            <div class="market-section">
+                <h2 class="market-title google-meta-title">
+                    🌐 Google / Meta Standards
+                </h2>
+                
+                <div class="currency-note">
+                    💱 All amounts in Philippine Peso (₱) - USD converted
+                </div>
+                
+                <table class="level-table google-meta-table">
+                    <thead>
+                        <tr>
+                            <th width="15%">Level</th>
+                            <th width="21%">Engineer</th>
+                            <th width="21%">QA</th>
+                            <th width="21%">CS/Support</th>
+                            <th width="22%">Back Office</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="level-badge level-1">Level 1<br>Entry</span></td>
+                            <td class="salary-range">₱58K - 180K</td>
+                            <td class="salary-range">₱58K - 200K</td>
+                            <td class="salary-range">₱120K - 180K</td>
+                            <td class="salary-range">₱120K - 180K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-2">Level 2<br>Junior</span></td>
+                            <td class="salary-range">₱200K - 500K</td>
+                            <td class="salary-range">₱200K - 350K</td>
+                            <td class="salary-range">₱180K - 260K</td>
+                            <td class="salary-range">₱180K - 260K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-3">Level 3<br>Mid</span></td>
+                            <td class="salary-range">₱360K - 850K</td>
+                            <td class="salary-range">₱360K - 600K</td>
+                            <td class="salary-range">₱320K - 550K</td>
+                            <td class="salary-range">₱260K - 420K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-4">Level 4<br>Senior</span></td>
+                            <td class="salary-range">₱640K - 1500K</td>
+                            <td class="salary-range">₱560K - 800K</td>
+                            <td class="salary-range">₱600K - 800K</td>
+                            <td class="salary-range">₱450K - 800K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="level-badge level-5">Level 5<br>Expert</span></td>
+                            <td class="salary-range">₱1200K - 3000K</td>
+                            <td class="salary-range">₱680K - 1000K</td>
+                            <td class="salary-range">₱800K - 800K</td>
+                            <td class="salary-range">₱800K - 800K</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="summary-box">
+                    <div class="summary-title">💡 重要なポイント</div>
+                    <small>
+                        • Google/Metaの給与はフィリピン市場の3-5倍<br>
+                        • 米国基準でのリモートポジション<br>
+                        • 株式報酬を含む総合報酬パッケージ<br>
+                        • より高い要件と競争率
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Special Allowance Section -->
+        <div class="market-section" style="margin-top: 30px;">
+            <h2 style="color: #1e3c72; border-bottom: 3px solid #1e3c72; padding-bottom: 10px; margin-bottom: 20px;">
+                💴 特別手当
+            </h2>
+            <div class="allowance-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div class="allowance-card" style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; text-align: center; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #764ba2; margin-bottom: 15px;">日本語N1</h3>
+                    <div class="allowance-amount" style="font-size: 1.8em; color: #667eea; font-weight: bold; margin: 15px 0; font-family: 'Monaco', 'Menlo', monospace;">₱25,000/月</div>
+                    <p style="color: #666;">N1認定証取得者</p>
+                </div>
+                <div class="allowance-card" style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; text-align: center; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #764ba2; margin-bottom: 15px;">日本語N2</h3>
+                    <div class="allowance-amount" style="font-size: 1.8em; color: #667eea; font-weight: bold; margin: 15px 0; font-family: 'Monaco', 'Menlo', monospace;">₱20,000/月</div>
+                    <p style="color: #666;">N2認定証取得者</p>
+                </div>
+                <div class="allowance-card" style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; text-align: center; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #764ba2; margin-bottom: 15px;">日本語N3</h3>
+                    <div class="allowance-amount" style="font-size: 1.8em; color: #667eea; font-weight: bold; margin: 15px 0; font-family: 'Monaco', 'Menlo', monospace;">₱15,000/月</div>
+                    <p style="color: #666;">N3認定証取得者</p>
+                </div>
+            </div>
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #2196f3;">
+                <strong style="color: #1976d2;">注意：</strong>全ての手当は併給可能です
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Salary Comparison Report - Data sourced from market research</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Last Updated: November 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
